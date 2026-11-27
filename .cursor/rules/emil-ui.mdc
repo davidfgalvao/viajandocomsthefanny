@@ -1,0 +1,21 @@
+---
+description: Preferências de UI/motion com skills Emil Kowalski
+globs: *.{html,css,js}
+alwaysApply: false
+---
+
+# UI e motion (Emil Kowalski)
+
+Ao editar interface neste projeto, use as skills em `.cursor/skills/emilkowalski/`, em especial:
+
+- `emil-design-eng` — polish, botões, easing, detalhes invisíveis
+- `choreograph` — entrada de grupos (hero, seções); um lead, sem stagger mecânico
+- `mobile-native` — hover só com `(hover: hover) and (pointer: fine)`, tap highlight, safe areas
+- `ui-cheatsheet.md` — atalhos (active scale, max-width ~65ch, tracking em títulos)
+
+## Tokens já no CSS
+
+- `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`
+- `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`
+
+Preferir `transition` em propriedades específicas (`transform`, `opacity`, `box-shadow`), nunca `transition: all`. Botões: `transform: scale(0.97)` em `:active`.

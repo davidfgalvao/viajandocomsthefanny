@@ -19,6 +19,10 @@
   --shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 80px rgba(124, 58, 237, 0.35);
   --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Fraunces", "Georgia", serif;
+  /* Emil Kowalski — strong curves for UI (ease-out on enter / press) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 * {
@@ -28,6 +32,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -276,7 +281,7 @@ img {
 }
 
 .hero-lead {
-  max-width: 54ch;
+  max-width: 65ch;
   font-size: 1.12rem;
   line-height: 1.65;
   color: #d1d5db;
@@ -301,18 +306,48 @@ img {
   color: #fff;
   font-weight: 700;
   box-shadow: 0 10px 24px rgba(91, 33, 182, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out),
+    filter 180ms var(--ease-out);
 }
 
-.btn:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.05);
-  box-shadow: 0 14px 28px rgba(91, 33, 182, 0.45);
+.btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 14px 28px rgba(91, 33, 182, 0.45);
+  }
+
+  .btn:hover:active {
+    transform: scale(0.97);
+  }
 }
 
 .btn-ghost {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--primary-strong);
+  border: 1px solid rgba(124, 58, 237, 0.28);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover {
+    filter: none;
+    background: #faf5ff;
+    box-shadow: var(--shadow-md);
+  }
 }
 
 .btn-sm {
@@ -472,9 +507,61 @@ img {
 .section-intro {
   margin: 0 0 1.8rem;
   color: var(--muted);
-  max-width: 64ch;
+  max-width: 65ch;
   line-height: 1.65;
   font-size: 1.02rem;
+}
+
+.passeios-coming {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 2.25rem;
+  text-align: center;
+  background: var(--surface-elevated);
+  border: 1px solid rgba(124, 58, 237, 0.16);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.passeios-coming-badge {
+  display: inline-block;
+  margin: 0 0 0.85rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary-strong);
+  background: rgba(124, 58, 237, 0.1);
+  border-radius: 999px;
+}
+
+.passeios-coming h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.passeios-coming p {
+  margin: 0 auto 0.85rem;
+  max-width: 52ch;
+  color: #374151;
+  line-height: 1.65;
+}
+
+.passeios-coming-hint {
+  color: var(--muted) !important;
+  font-size: 0.95rem;
+}
+
+.passeios-coming-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.35rem;
 }
 
 .cards {
@@ -855,9 +942,11 @@ cite {
   background: linear-gradient(135deg, #34d399, #059669);
 }
 
-.btn-cta-glow:hover {
-  filter: brightness(1.08);
-  box-shadow: 0 16px 40px rgba(16, 185, 129, 0.55);
+@media (hover: hover) and (pointer: fine) {
+  .btn-cta-glow:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 16px 40px rgba(16, 185, 129, 0.55);
+  }
 }
 
 .grupo-oficial {
@@ -906,10 +995,14 @@ cite {
   color: #fff;
   padding: 0.85rem 1.25rem;
   white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.28);
 }
 
-.btn-grupo:hover {
-  background: #1ebe57;
+@media (hover: hover) and (pointer: fine) {
+  .btn-grupo:hover {
+    background: #1ebe57;
+    filter: none;
+  }
 }
 
 .feedback-grid {
@@ -1011,8 +1104,8 @@ cite {
 
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
 }
 
 .reveal.is-visible {
@@ -1021,7 +1114,7 @@ cite {
 }
 
 .reveal-delay-1 {
-  transition-delay: 0.08s;
+  transition-delay: 60ms;
 }
 
 .wa-fab {
@@ -1038,12 +1131,25 @@ cite {
   background: linear-gradient(145deg, #2fe06d, #25d366);
   color: #fff;
   box-shadow: 0 12px 28px rgba(37, 211, 102, 0.45);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
-.wa-fab:hover {
-  transform: scale(1.06);
-  box-shadow: 0 16px 34px rgba(37, 211, 102, 0.55);
+.wa-fab:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wa-fab:hover {
+    transform: scale(1.06);
+    box-shadow: 0 16px 34px rgba(37, 211, 102, 0.55);
+  }
+
+  .wa-fab:hover:active {
+    transform: scale(0.94);
+  }
 }
 
 .wa-fab:focus-visible {
