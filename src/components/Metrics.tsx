@@ -37,8 +37,8 @@ export function Metrics() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <Reveal>
-        <p className="mb-2 text-xs font-bold tracking-[0.18em] text-cyan-300 uppercase">Prova social</p>
-        <h2 className="mb-8 max-w-xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        <p className="mb-2 text-xs font-bold tracking-[0.18em] text-cyan-700 uppercase">Prova social</p>
+        <h2 className="mb-8 max-w-xl text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
           Experiências que geram confiança
         </h2>
       </Reveal>
@@ -46,10 +46,10 @@ export function Metrics() {
         {ITEMS.map((item, i) => (
           <Reveal key={item.label} delay={i * 0.06}>
             <motion.div className="glass rounded-3xl p-6">
-              <p className="bg-gradient-to-r from-violet-300 via-white to-cyan-300 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent">
+              <p className="bg-gradient-to-r from-violet-700 via-fuchsia-600 to-cyan-600 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent">
                 <Counter to={item.value} suffix={item.suffix} />
               </p>
-              <p className="mt-2 text-sm font-medium text-zinc-400">{item.label}</p>
+              <p className="mt-2 text-sm font-medium text-zinc-600">{item.label}</p>
             </motion.div>
           </Reveal>
         ))}

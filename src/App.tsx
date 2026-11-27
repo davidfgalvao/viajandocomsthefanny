@@ -86,16 +86,16 @@ export default function App() {
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-20 sm:px-6 lg:grid-cols-2 lg:gap-12">
           <div>
             <Reveal>
-              <span className="mb-4 inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold tracking-[0.14em] text-cyan-200 uppercase">
+              <span className="mb-4 inline-flex rounded-full border border-violet-200/60 bg-white/70 px-3 py-1 text-xs font-bold tracking-[0.14em] text-cyan-700 uppercase">
                 Sua próxima viagem começa aqui
               </span>
-              <h1 className="max-w-[14ch] text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <h1 className="max-w-[14ch] text-4xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">
                 Viajando com{" "}
-                <span className="bg-gradient-to-r from-violet-300 via-fuchsia-200 to-cyan-300 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-violet-700 via-fuchsia-600 to-cyan-600 bg-clip-text text-transparent">
                   Sthefanny
                 </span>
               </h1>
-              <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-zinc-400 sm:text-lg">
+              <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-zinc-600 sm:text-lg">
                 Planejamento completo para você viajar sem preocupação: excursões, bate e volta,
                 pacotes aéreos e roteiros feitos sob medida.
               </p>
@@ -109,16 +109,16 @@ export default function App() {
                 </MagneticButton>
                 <a
                   href="#servicos"
-                  className="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-6 py-3.5 font-bold text-white backdrop-blur-xl transition hover:bg-white/10 active:scale-[0.97]"
+                  className="inline-flex items-center justify-center rounded-2xl border border-violet-200/70 bg-white/70 px-6 py-3.5 font-bold text-zinc-900 backdrop-blur-xl transition hover:bg-white active:scale-[0.97]"
                 >
                   Conhecer serviços
                 </a>
               </div>
-              <ul className="mt-8 flex flex-wrap gap-2 text-sm text-zinc-400">
+              <ul className="mt-8 flex flex-wrap gap-2 text-sm text-zinc-600">
                 {["Atendimento humanizado", "Condições facilitadas", "Cadastur ativo"].map((item) => (
                   <li
                     key={item}
-                    className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5"
+                    className="rounded-full border border-violet-200/60 bg-white/80 px-3 py-1.5"
                   >
                     {item}
                   </li>
@@ -139,13 +139,13 @@ export default function App() {
 
         <section id="servicos" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <Reveal>
-            <p className="mb-2 text-xs font-bold tracking-[0.18em] text-violet-300 uppercase">
+            <p className="mb-2 text-xs font-bold tracking-[0.18em] text-violet-700 uppercase">
               Experiências sob medida
             </p>
-            <h2 className="mb-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <h2 className="mb-3 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
               Serviços em destaque
             </h2>
-            <p className="mb-10 max-w-[65ch] text-zinc-400">
+            <p className="mb-10 max-w-[65ch] text-zinc-600">
               Tudo o que você precisa para uma viagem tranquila, segura e inesquecível.
             </p>
           </Reveal>
@@ -153,11 +153,11 @@ export default function App() {
             {SERVICES.map((s, i) => (
               <Reveal key={s.title} delay={i * 0.05} className={s.span}>
                 <GlassCard className="group h-full p-6">
-                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-violet-500/20 to-cyan-400/10 text-lg text-violet-200 transition duration-300 group-hover:scale-110">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl border border-violet-200/60 bg-gradient-to-br from-violet-500/20 to-cyan-400/10 text-lg text-violet-700 transition duration-300 group-hover:scale-110">
                     {s.icon}
                   </div>
-                  <h3 className="text-xl font-bold tracking-tight text-white">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{s.desc}</p>
+                  <h3 className="text-xl font-bold tracking-tight text-zinc-900">{s.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-600">{s.desc}</p>
                 </GlassCard>
               </Reveal>
             ))}
@@ -166,22 +166,22 @@ export default function App() {
 
         <section id="passeios" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <Reveal>
-            <p className="mb-2 text-xs font-bold tracking-[0.18em] text-cyan-300 uppercase">Calendário</p>
-            <h2 className="mb-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Passeios</h2>
-            <p className="mb-8 max-w-[65ch] text-zinc-400">
+            <p className="mb-2 text-xs font-bold tracking-[0.18em] text-cyan-700 uppercase">Calendário</p>
+            <h2 className="mb-3 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">Passeios</h2>
+            <p className="mb-8 max-w-[65ch] text-zinc-600">
               Os roteiros anteriores já foram realizados. Em breve, novos destinos e datas de 2027
               estarão disponíveis aqui.
             </p>
           </Reveal>
           <Reveal delay={0.06}>
             <GlassCard className="mx-auto max-w-2xl p-8 text-center">
-              <p className="mb-3 inline-flex rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 text-xs font-bold tracking-[0.14em] text-violet-200 uppercase">
+              <p className="mb-3 inline-flex rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 text-xs font-bold tracking-[0.14em] text-violet-700 uppercase">
                 Em preparação
               </p>
-              <h3 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              <h3 className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
                 Planejamento 2027
               </h3>
-              <p className="mx-auto mt-3 max-w-[52ch] text-zinc-400">
+              <p className="mx-auto mt-3 max-w-[52ch] text-zinc-600">
                 Estamos montando o calendário de excursões, bate e volta e pacotes para 2027. As
                 novidades serão publicadas nesta página assim que estiver tudo definido.
               </p>
@@ -200,7 +200,7 @@ export default function App() {
                   href={WHATSAPP_2027}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/5 px-6 py-3.5 font-bold text-white backdrop-blur-xl transition hover:bg-white/10 active:scale-[0.97]"
+                  className="inline-flex items-center justify-center rounded-2xl border border-violet-200/70 bg-white/70 px-6 py-3.5 font-bold text-zinc-900 backdrop-blur-xl transition hover:bg-white active:scale-[0.97]"
                 >
                   Avisar-me no WhatsApp
                 </a>
@@ -211,24 +211,24 @@ export default function App() {
 
         <section id="sobre" className="mx-auto grid max-w-6xl gap-6 px-4 py-16 sm:px-6 lg:grid-cols-2">
           <Reveal>
-            <p className="mb-2 text-xs font-bold tracking-[0.18em] text-violet-300 uppercase">Quem somos</p>
-            <h2 className="mb-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <p className="mb-2 text-xs font-bold tracking-[0.18em] text-violet-700 uppercase">Quem somos</p>
+            <h2 className="mb-4 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
               Sobre a agência
             </h2>
-            <p className="max-w-[65ch] leading-relaxed text-zinc-400">
-              A <strong className="text-zinc-200">Viajando com Sthefanny</strong> nasceu para
+            <p className="max-w-[65ch] leading-relaxed text-zinc-600">
+              A <strong className="text-zinc-800">Viajando com Sthefanny</strong> nasceu para
               transformar sonhos em memórias reais. Cada cliente recebe atendimento próximo,
               transparente e dedicado para viajar com segurança e tranquilidade.
             </p>
-            <p className="mt-4 max-w-[65ch] leading-relaxed text-zinc-400">
+            <p className="mt-4 max-w-[65ch] leading-relaxed text-zinc-600">
               Da escolha do destino até o retorno para casa, você conta com uma especialista que
               entende o que realmente importa: viver experiências incríveis sem dor de cabeça.
             </p>
           </Reveal>
           <Reveal delay={0.08}>
             <GlassCard className="h-full bg-gradient-to-br from-violet-600/20 via-fuchsia-600/10 to-cyan-500/10 p-7">
-              <h3 className="text-xl font-bold text-white">Por que escolher a Viajando com Sthefanny?</h3>
-              <ul className="mt-4 space-y-3 text-zinc-300">
+              <h3 className="text-xl font-bold text-zinc-900">Por que escolher a Viajando com Sthefanny?</h3>
+              <ul className="mt-4 space-y-3 text-zinc-700">
                 <li>Curadoria de destinos e fornecedores confiáveis</li>
                 <li>Atendimento ágil pelo WhatsApp</li>
                 <li>Apoio em dúvidas antes e durante a viagem</li>
@@ -242,13 +242,13 @@ export default function App() {
           <Reveal>
             <GlassCard className="flex flex-col items-start justify-between gap-6 p-7 sm:flex-row sm:items-center">
               <div>
-                <p className="mb-2 text-xs font-bold tracking-[0.18em] text-emerald-300 uppercase">
+                <p className="mb-2 text-xs font-bold tracking-[0.18em] text-emerald-700 uppercase">
                   Comunidade
                 </p>
-                <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                <h2 className="text-2xl font-extrabold tracking-tight text-zinc-900 sm:text-3xl">
                   Grupo oficial no WhatsApp
                 </h2>
-                <p className="mt-2 max-w-[52ch] text-zinc-400">
+                <p className="mt-2 max-w-[52ch] text-zinc-600">
                   Receba promoções, novidades dos passeios e converse com outros viajantes.
                 </p>
               </div>
@@ -267,11 +267,11 @@ export default function App() {
 
         <section id="depoimentos" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <Reveal>
-            <p className="mb-2 text-xs font-bold tracking-[0.18em] text-violet-300 uppercase">Confiança</p>
-            <h2 className="mb-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <p className="mb-2 text-xs font-bold tracking-[0.18em] text-violet-700 uppercase">Confiança</p>
+            <h2 className="mb-3 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
               Depoimentos
             </h2>
-            <p className="mb-10 max-w-[65ch] text-zinc-400">
+            <p className="mb-10 max-w-[65ch] text-zinc-600">
               Feedback real de clientes — prints das conversas no WhatsApp.
             </p>
           </Reveal>
@@ -279,8 +279,8 @@ export default function App() {
             {FEEDBACK.map((f, i) => (
               <Reveal key={f.src} delay={i * 0.06}>
                 <GlassCard className="overflow-hidden p-0">
-                  <img src={f.src} alt={f.alt} className="w-full bg-zinc-900" loading="lazy" />
-                  <p className="border-t border-white/10 px-4 py-3 text-sm font-semibold text-zinc-300">
+                  <img src={f.src} alt={f.alt} className="w-full bg-zinc-100" loading="lazy" />
+                  <p className="border-t border-violet-200/60 px-4 py-3 text-sm font-semibold text-zinc-700">
                     {f.name}
                   </p>
                 </GlassCard>
@@ -297,13 +297,13 @@ export default function App() {
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(600px_circle_at_50%_-10%,rgba(124,58,237,0.35),transparent_50%),radial-gradient(500px_circle_at_80%_100%,rgba(34,211,238,0.2),transparent_45%)]"
               />
               <div className="relative z-10">
-                <p className="mb-2 text-xs font-bold tracking-[0.18em] text-violet-200 uppercase">
+                <p className="mb-2 text-xs font-bold tracking-[0.18em] text-violet-700 uppercase">
                   Próximo passo
                 </p>
-                <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                <h2 className="text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl">
                   Pronta para planejar sua próxima viagem?
                 </h2>
-                <p className="mx-auto mt-3 max-w-[52ch] text-zinc-300">
+                <p className="mx-auto mt-3 max-w-[52ch] text-zinc-700">
                   Fale agora com a Viajando com Sthefanny e receba um orçamento personalizado.
                 </p>
                 <div className="mt-8 flex justify-center">
@@ -315,9 +315,9 @@ export default function App() {
                     Chamar no WhatsApp
                   </MagneticButton>
                 </div>
-                <p className="mt-6 text-sm text-zinc-400">
+                <p className="mt-6 text-sm text-zinc-600">
                   Instagram:{" "}
-                  <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="font-bold text-white">
+                  <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="font-bold text-zinc-900">
                     @viajando_com_sthefanny
                   </a>
                 </p>
@@ -327,28 +327,28 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="border-t border-white/10 px-4 py-10 sm:px-6">
+      <footer className="border-t border-violet-200/60 px-4 py-10 sm:px-6">
         <div className="mx-auto max-w-6xl space-y-6 text-sm text-zinc-500">
           <div>
-            <p className="mb-2 text-xs font-bold tracking-[0.16em] text-violet-300 uppercase">
+            <p className="mb-2 text-xs font-bold tracking-[0.16em] text-violet-700 uppercase">
               Dados cadastrais
             </p>
             <p>
-              <span className="text-zinc-300">Razão social:</span> 61.096.837 Sabarana Sthefanny Lopes
+              <span className="text-zinc-700">Razão social:</span> 61.096.837 Sabarana Sthefanny Lopes
               de Araujo Galvão
             </p>
             <p>
-              <span className="text-zinc-300">CNPJ:</span> 61.096.837/0001-70
+              <span className="text-zinc-700">CNPJ:</span> 61.096.837/0001-70
             </p>
             <p>
-              <span className="text-zinc-300">Cadastur:</span> Agência de Turismo · 02/06/2025 a
+              <span className="text-zinc-700">Cadastur:</span> Agência de Turismo · 02/06/2025 a
               02/06/2027 ·{" "}
-              <a href={CADASTUR} target="_blank" rel="noopener noreferrer" className="text-violet-300">
+              <a href={CADASTUR} target="_blank" rel="noopener noreferrer" className="text-violet-700">
                 consultar no Ministério do Turismo
               </a>
             </p>
             <p className="mt-2">
-              <a href="/comprovante-cnpj.pdf" target="_blank" rel="noopener noreferrer" className="text-violet-300">
+              <a href="/comprovante-cnpj.pdf" target="_blank" rel="noopener noreferrer" className="text-violet-700">
                 Comprovante de CNPJ (PDF)
               </a>
               {" · "}
@@ -356,20 +356,20 @@ export default function App() {
                 href="/certificado-cadastur.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-violet-300"
+                className="text-violet-700"
               >
                 Certificado Cadastur (PDF)
               </a>
             </p>
           </div>
-          <div className="flex flex-wrap justify-between gap-3 border-t border-white/10 pt-6">
+          <div className="flex flex-wrap justify-between gap-3 border-t border-violet-200/60 pt-6">
             <p>
               © {year} Viajando com Sthefanny. Todos os direitos reservados. Desenvolvido por David
               Galvão.
             </p>
             <p>
               Agência de viagens ·{" "}
-              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="text-violet-300">
+              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="text-violet-700">
                 Instagram
               </a>
             </p>

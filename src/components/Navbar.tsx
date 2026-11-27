@@ -41,7 +41,7 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="rounded-xl px-3 py-2 text-sm font-semibold text-zinc-300 transition-colors hover:bg-white/5 hover:text-white"
+              className="rounded-xl px-3 py-2 text-sm font-semibold text-zinc-700 transition-colors hover:bg-white/70 hover:text-zinc-900"
             >
               {item.label}
             </a>
@@ -57,7 +57,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-violet-200/60 bg-white/70 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -65,9 +65,9 @@ export function Navbar() {
         >
           <span className="sr-only">Menu</span>
           <div className="space-y-1.5">
-            <span className={`block h-0.5 w-5 bg-white transition ${open ? "translate-y-2 rotate-45" : ""}`} />
-            <span className={`block h-0.5 w-5 bg-white transition ${open ? "opacity-0" : ""}`} />
-            <span className={`block h-0.5 w-5 bg-white transition ${open ? "-translate-y-2 -rotate-45" : ""}`} />
+            <span className={`block h-0.5 w-5 bg-zinc-800 transition ${open ? "translate-y-2 rotate-45" : ""}`} />
+            <span className={`block h-0.5 w-5 bg-zinc-800 transition ${open ? "opacity-0" : ""}`} />
+            <span className={`block h-0.5 w-5 bg-zinc-800 transition ${open ? "-translate-y-2 -rotate-45" : ""}`} />
           </div>
         </button>
       </div>
@@ -88,7 +88,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-xl px-4 py-3 text-base font-semibold text-zinc-100 hover:bg-white/5"
+                  className="rounded-xl px-4 py-3 text-base font-semibold text-zinc-900 hover:bg-white/70"
                 >
                   {item.label}
                 </a>
@@ -98,7 +98,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-4 py-3 text-base font-semibold text-emerald-300 hover:bg-white/5"
+                className="rounded-xl px-4 py-3 text-base font-semibold text-emerald-700 hover:bg-white/70"
               >
                 Grupo oficial
               </a>
